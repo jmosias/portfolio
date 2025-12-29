@@ -1,36 +1,62 @@
+import { useState } from "react";
 import Button from "../components/button";
 import Tags from "../components/Tags";
-import DefaultLayout from "../layouts/DefaultLayout";
 import {
-  CopyIcon,
+  EnvelopeSimpleIcon,
   GithubLogoIcon,
   DeviceRotateIcon,
   DotsThreeIcon,
+  XIcon,
   ArrowSquareOutIcon,
 } from "@phosphor-icons/react";
 
-function Home() {
+function Home({
+  setVariant,
+}: {
+  setVariant: (variant: "default" | "semi" | "none") => void;
+}) {
+  const primary_tags = ["ts", "react", "node"];
+  const other_tags = [
+    "python",
+    "posgreSQL",
+    "tailwind",
+    "vite",
+    "tanstack",
+    "next",
+    "tauri",
+  ];
+  const [isOtherTagsHidden, setIsOtherTagsHidden] = useState(true);
+
   return (
-    <DefaultLayout>
+    <>
       <header className="flex items-center justify-between w-full">
         <div className="flex items-center gap-2">
-          <Button>
-            <GithubLogoIcon color="currentColor" size={14} />
-          </Button>
-          <Button>
-            hello@osias.dev
-            <CopyIcon color="currentColor" size={14} />
-          </Button>
+          <a href="https://github.com/jmosias" target="_blank">
+            <Button>
+              <GithubLogoIcon color="currentColor" size={14} />
+            </Button>
+          </a>
+          <a href="mailto:hello@osias.dev" target="_blank">
+            <Button>
+              <span className="hidden md:block">hello@osias.dev</span>
+              <EnvelopeSimpleIcon color="currentColor" size={14} />
+            </Button>
+          </a>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost">
-            wait, who is this?
+          <Button variant="ghost" onClick={() => setVariant("semi")}>
+            <p className="flex">
+              <span className="hidden lg:block">wait,&nbsp;</span>
+              <span>who</span>
+              <span className="lg:hidden">?</span>
+              <span className="hidden lg:block">&nbsp;is this?</span>
+            </p>
             <DeviceRotateIcon color="currentColor" size={21} />
           </Button>
         </div>
       </header>
       <main className="h-full flex flex-col lg:flex-row justify-center items-center gap-18 lg:gap-40">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 items-end">
           <h1 className="text-5xl lg:text-7xl uppercase font-black leading-10 lg:leading-15 tracking-tighter text-right">
             I build
             <br />
@@ -38,10 +64,15 @@ function Home() {
             <br />
             projects
           </h1>
-          <div className="flex items-center gap-2 justify-end">
-            <Tags tags={["ts", "react", "node"]}></Tags>
-            <Button>
-              <DotsThreeIcon color="currentColor" size={14} />
+          <div className="w-full flex flex-wrap gap-2 max-w-64 lg:max-w-96 justify-end">
+            <Tags tags={primary_tags}></Tags>
+            {isOtherTagsHidden ? null : <Tags tags={other_tags}></Tags>}
+            <Button onClick={() => setIsOtherTagsHidden(!isOtherTagsHidden)}>
+              {isOtherTagsHidden ? (
+                <DotsThreeIcon color="currentColor" size={14} />
+              ) : (
+                <XIcon color="currentColor" size={14} />
+              )}
             </Button>
           </div>
         </div>
@@ -69,17 +100,17 @@ function Home() {
               &nbsp;&nbsp;&nbsp;&nbsp;@&nbsp;
               <a
                 className="flex items-center gap-2 underline text-primary"
-                href="allneos.org"
+                href="https://allneos.org"
                 target="_blank"
               >
-                allneos.org{" "}
+                allneos.org
                 <ArrowSquareOutIcon color="currentColor" size={14} />
               </a>
             </span>
           </p>
         </div>
       </main>
-    </DefaultLayout>
+    </>
   );
 }
 

@@ -62,3 +62,13 @@
   --font-sans: "Now", system-ui, Avenir, Helvetica, Arial, sans-serif;
   --font-mono: "Sono", monospace;
 }
+
+::-moz-selection {
+  color: #040f10;
+  background: #23cece;
+}
+
+::selection {
+  color: #040f10;
+  background: #23cece;
+}
