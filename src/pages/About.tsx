@@ -7,7 +7,7 @@ import {
   LinkedinLogoIcon,
   EnvelopeSimpleIcon,
 } from "@phosphor-icons/react";
-import Button from "../components/button";
+import Button from "../components/Button";
 import portraitTransparent from "../assets/images/portrait_transparent.png";
 
 function About({
