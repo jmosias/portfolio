@@ -7,6 +7,7 @@ import {
   DeviceRotateIcon,
   DotsThreeIcon,
   XIcon,
+  AnchorSimpleIcon,
   ArrowSquareOutIcon,
 } from "@phosphor-icons/react";
 
@@ -91,19 +92,16 @@ function Home({
             <span className="font-bold text-white">Frontend Developer</span>
           </p>
           <p>
-            00 &nbsp;I also build <br />
-            <span className="font-bold text-white">
-              &nbsp;&nbsp;&nbsp;&nbsp;open source tools
-            </span>
-            <br />
+            00 &nbsp;I'm currently <br />
             <span className="flex">
-              &nbsp;&nbsp;&nbsp;&nbsp;@&nbsp;
+              <p className="pt-1">&nbsp;&nbsp;&nbsp;&nbsp;building&nbsp;</p>
               <a
-                className="flex items-center gap-2 underline text-primary"
-                href="https://allneos.org"
+                className="flex items-center gap-2 text-primary border-b border-transparent hover:border-primary"
+                href="https://anchor.allneos.org"
                 target="_blank"
               >
-                allneos.org
+                <AnchorSimpleIcon color="currentColor" size={14} />
+                <p className="pt-1">Anchor</p>
                 <ArrowSquareOutIcon color="currentColor" size={14} />
               </a>
             </span>
